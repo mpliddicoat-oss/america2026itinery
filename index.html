@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>USA Trip 2026 — Group Itinerary</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600&display=swap');
+  :root {
+    --navy:#1B4F8A;--navy-dk:#0F2D52;--gold:#C9A84C;--gold-lt:#F5ECD0;
+    --green:#2E7D4F;--green-lt:#D4EDDA;--brown:#8B4513;--brown-lt:#F5E6D3;
+    --red:#9B2335;--red-lt:#F8D7DA;--dark:#1A1A2E;--mid:#4A4A6A;
+    --light:#F8F9FC;--white:#FFFFFF;--border:#E2E8F0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Inter',sans-serif;background:var(--light);color:var(--dark);font-size:15px;line-height:1.6;}
+  .hero{background:var(--navy-dk);position:relative;overflow:hidden;}
+  .hero::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--gold);}
+  .hero-inner{padding:48px 20px 36px;position:relative;z-index:1;}
+  .hero-flag{font-size:48px;margin-bottom:12px;display:block;}
+  .hero h1{font-family:'Playfair Display',serif;font-size:clamp(28px,8vw,48px);font-weight:900;color:var(--white);line-height:1.1;margin-bottom:8px;}
+  .hero-sub{font-size:14px;color:var(--gold);font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px;}
+  .hero-dates{display:inline-block;background:var(--gold);color:var(--navy-dk);font-weight:700;font-size:13px;padding:6px 14px;border-radius:20px;margin-bottom:20px;}
+  .hero-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+  .hero-pill{background:rgba(255,255,255,0.1);border:1px solid rgba(201,168,76,0.4);color:var(--white);font-size:12px;padding:4px 12px;border-radius:12px;}
+  .nav-outer{position:sticky;top:0;z-index:100;background:var(--navy-dk);border-bottom:2px solid var(--gold);overflow-x:auto;scrollbar-width:none;}
+  .nav-outer::-webkit-scrollbar{display:none;}
+  .nav-tabs{display:flex;white-space:nowrap;padding:0 8px;min-width:max-content;}
+  .nav-tab{padding:12px 14px;font-size:12px;font-weight:600;color:rgba(255,255,255,0.6);cursor:pointer;border-bottom:3px solid transparent;transition:all 0.2s;user-select:none;}
+  .nav-tab:hover{color:var(--gold);}
+  .nav-tab.active{color:var(--gold);border-bottom-color:var(--gold);}
+  .section{display:none;padding:20px 16px 32px;max-width:640px;margin:0 auto;}
+  .section.active{display:block;}
+  .sec-header{border-radius:12px;padding:20px 16px;margin-bottom:20px;position:relative;overflow:hidden;}
+  .sec-header::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--gold);}
+  .sec-header h2{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--white);margin-bottom:4px;}
+  .sec-header p{font-size:12px;color:rgba(255,255,255,0.7);}
+  .navy-bg{background:var(--navy);} .green-bg{background:var(--green);} .brown-bg{background:var(--brown);}
+  .day-card{background:var(--white);border-radius:12px;margin-bottom:16px;box-shadow:0 1px 4px rgba(0,0,0,0.06);overflow:hidden;}
+  .day-card-header{padding:12px 16px;font-weight:700;font-size:14px;color:var(--white);display:flex;align-items:center;gap:8px;}
+  .timeline{padding:4px 0;}
+  .tl-item{display:grid;grid-template-columns:64px 1fr;gap:0;position:relative;}
+  .tl-item:not(:last-child)::after{content:'';position:absolute;left:31px;top:32px;bottom:0;width:1px;background:var(--border);}
+  .tl-time{padding:12px 8px 12px 16px;font-size:11px;font-weight:700;color:var(--mid);text-align:right;padding-top:14px;line-height:1.3;}
+  .tl-dot-col{position:absolute;left:27px;top:14px;width:10px;height:10px;border-radius:50%;background:var(--gold);border:2px solid var(--white);box-shadow:0 0 0 1px var(--gold);}
+  .tl-content{padding:10px 16px 10px 24px;border-bottom:1px solid var(--border);}
+  .tl-item:last-child .tl-content{border-bottom:none;}
+  .tl-title{font-weight:600;font-size:14px;color:var(--dark);margin-bottom:2px;}
+  .tl-note{font-size:12px;color:var(--mid);line-height:1.5;}
+  .transit{display:flex;align-items:center;gap:10px;padding:8px 16px;margin:4px 0;border-radius:8px;font-size:12px;}
+  .transit-subway{background:#DCE8F5;} .transit-walk{background:var(--green-lt);} .transit-drive{background:var(--brown-lt);}
+  .transit-pill{font-weight:700;font-size:11px;padding:3px 8px;border-radius:10px;white-space:nowrap;color:var(--white);flex-shrink:0;}
+  .transit-subway .transit-pill{background:var(--navy);} .transit-walk .transit-pill{background:var(--green);} .transit-drive .transit-pill{background:var(--brown);}
+  .transit-text{color:var(--dark);font-weight:500;}
+  .info-box{border-radius:10px;padding:12px 14px;margin:12px 0;font-size:12.5px;}
+  .info-box .info-label{font-weight:700;font-size:11px;letter-spacing:0.5px;text-transform:uppercase;margin-bottom:4px;}
+  .info-box p{line-height:1.5;}
+  .info-blue{background:var(--gold-lt);border-left:3px solid var(--gold);}
+  .info-green{background:var(--green-lt);border-left:3px solid var(--green);}
+  .info-red{background:var(--red-lt);border-left:3px solid var(--red);}
+  .info-brown{background:var(--brown-lt);border-left:3px solid var(--brown);}
+  .overview-table{width:100%;border-collapse:collapse;font-size:13px;}
+  .overview-table th{background:var(--dark);color:var(--white);padding:8px 10px;text-align:left;font-size:11px;letter-spacing:0.5px;text-transform:uppercase;}
+  .overview-table td{padding:8px 10px;vertical-align:top;border-bottom:1px solid var(--border);}
+  .overview-table tr:last-child td{border-bottom:none;}
+  .row-travel td{background:var(--brown-lt)!important;} .row-nyc td{background:#EBF3FB!important;}
+  .row-wny td{background:var(--green-lt)!important;} .row-wedding td{background:var(--red-lt)!important;}
+  .date-col{font-weight:700;color:var(--navy);white-space:nowrap;} .day-col{font-weight:600;}
+  .flight{background:var(--brown);border-radius:10px;padding:12px 16px;margin-bottom:10px;display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:12px;}
+  .flight-code{font-weight:800;color:var(--gold);font-size:14px;}
+  .flight-route{color:var(--white);font-size:13px;font-weight:500;}
+  .flight-time{color:var(--white);font-size:13px;font-weight:700;white-space:nowrap;}
+  .venue-card{background:var(--white);border-radius:10px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,0.06);margin-bottom:8px;}
+  .venue-card-inner{padding:12px 14px;}
+  .venue-name{font-weight:700;font-size:14px;color:var(--dark);}
+  .venue-addr{font-size:12px;color:var(--mid);margin-top:2px;}
+  .venue-hours{font-size:11px;font-weight:600;color:var(--navy);margin-top:4px;}
+  .tip-card{background:var(--white);border-radius:10px;padding:12px 14px;margin-bottom:8px;box-shadow:0 1px 4px rgba(0,0,0,0.06);display:grid;grid-template-columns:90px 1fr;gap:10px;align-items:start;}
+  .tip-label{font-weight:700;font-size:12px;color:var(--navy);}
+  .tip-text{font-size:13px;color:var(--dark);line-height:1.5;}
+  .prebooked{background:#EBF3FB;border-radius:10px;padding:12px 14px;margin-top:12px;font-size:13px;}
+  .prebooked strong{display:block;margin-bottom:6px;color:var(--navy);font-size:12px;text-transform:uppercase;letter-spacing:0.5px;}
+  .prebooked ul{list-style:none;}
+  .prebooked ul li::before{content:'✓ ';color:var(--green);font-weight:700;}
+  .prebooked ul li{padding:3px 0;}
+  .wedding-banner{background:var(--red);border-radius:12px;padding:24px 16px;text-align:center;margin-bottom:16px;}
+  .wedding-banner .w-emoji{font-size:40px;display:block;margin-bottom:8px;}
+  .wedding-banner h3{font-family:'Playfair Display',serif;font-size:24px;color:var(--white);margin-bottom:4px;}
+  .wedding-banner p{font-size:13px;color:rgba(255,255,255,0.8);}
+  .coffee-card{background:var(--white);border-radius:10px;padding:14px;margin-bottom:8px;box-shadow:0 1px 4px rgba(0,0,0,0.06);display:flex;gap:12px;align-items:start;}
+  .coffee-rank{font-size:20px;}
+  .coffee-name{font-weight:700;font-size:14px;}
+  .coffee-addr{font-size:12px;color:var(--mid);}
+  .coffee-note{font-size:12px;color:var(--dark);margin-top:4px;line-height:1.4;}
+  .section-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--dark);margin-bottom:4px;}
+  .section-title-rule{height:2px;background:linear-gradient(90deg,var(--gold),transparent);margin-bottom:16px;}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;}}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="hero-inner">
+    <span class="hero-flag">🇺🇸</span>
+    <p class="hero-sub">Group Itinerary</p>
+    <h1>America<br>2026</h1>
+    <span class="hero-dates">13 – 23 June 2026</span>
+    <div class="hero-pills">
+      <span class="hero-pill">✈️ Newquay → Dublin → JFK</span>
+      <span class="hero-pill">🗽 New York City</span>
+      <span class="hero-pill">🌊 Niagara Falls</span>
+      <span class="hero-pill">💒 Jamestown, NY</span>
+    </div>
+  </div>
+</div>
+<div class="nav-outer">
+  <div class="nav-tabs">
+    <div class="nav-tab active" onclick="show('overview')">Overview</div>
+    <div class="nav-tab" onclick="show('travel-out')">Outbound</div>
+    <div class="nav-tab" onclick="show('nyc1')">NYC Day 1</div>
+    <div class="nav-tab" onclick="show('nyc2')">NYC Day 2</div>
+    <div class="nav-tab" onclick="show('nyc3')">NYC Day 3</div>
+    <div class="nav-tab" onclick="show('nyc4')">NYC Day 4</div>
+    <div class="nav-tab" onclick="show('niagara')">Niagara</div>
+    <div class="nav-tab" onclick="show('wny-fri')">Fri 19</div>
+    <div class="nav-tab" onclick="show('wny-sat')">Sat 20 💒</div>
+    <div class="nav-tab" onclick="show('wny-sun')">Sun 21</div>
+    <div class="nav-tab" onclick="show('travel-home')">Home</div>
+    <div class="nav-tab" onclick="show('tips')">Tips</div>
+    <div class="nav-tab" onclick="show('venues')">Venues</div>
+    <div class="nav-tab" onclick="show('coffee')">Coffee ☕</div>
+  </div>
+</div>
+
+<!-- OVERVIEW -->
+<div id="overview" class="section active">
+  <p class="section-title">Trip at a Glance</p>
+  <div class="section-title-rule"></div>
+  <table class="overview-table">
+    <thead><tr><th>Date</th><th>Day</th><th>Plan</th></tr></thead>
+    <tbody>
+      <tr class="row-travel"><td class="date-col">Fri 13 Jun</td><td class="day-col">Travel</td><td>Newquay → Dublin → JFK</td></tr>
+      <tr class="row-nyc"><td class="date-col">Sun 14 Jun</td><td class="day-col">NYC Day 1</td><td>Katz's, Ferguson mural, Brooklyn Bridge, Coney Island, MJ The Musical 3pm</td></tr>
+      <tr class="row-nyc"><td class="date-col">Mon 15 Jun</td><td class="day-col">NYC Day 2</td><td>High Line, Chelsea, Big Bus Red — Macy's, Empire State</td></tr>
+      <tr class="row-nyc"><td class="date-col">Tue 16 Jun</td><td class="day-col">NYC Day 3</td><td>Liberty Island, Big Bus Blue, Central Park, Bloomingdale's</td></tr>
+      <tr class="row-nyc"><td class="date-col">Wed 17 Jun</td><td class="day-col">NYC Day 4</td><td>9am pickup → JFK → fly Buffalo 13:09</td></tr>
+      <tr class="row-wny"><td class="date-col">Wed 17 Jun</td><td class="day-col">Arrive WNY</td><td>Land 15:09, hire car, drive to Jamestown</td></tr>
+      <tr class="row-wny"><td class="date-col">Thu 18 Jun</td><td class="day-col">Niagara</td><td>Canadian side (bride's family) + Crumbl Cookies</td></tr>
+      <tr class="row-wny"><td class="date-col">Fri 19 Jun</td><td class="day-col">Wedding Prep</td><td>Amish Trail morning + wedding setup & pre-wedding dinner</td></tr>
+      <tr class="row-wedding"><td class="date-col">Sat 20 Jun</td><td class="day-col">💒 Wedding</td><td>Lucy-Desi + Comedy Center. 4pm — The Wedding!</td></tr>
+      <tr class="row-wny"><td class="date-col">Sun 21 Jun</td><td class="day-col">Free Day</td><td>Chautauqua Lake & Institution</td></tr>
+      <tr class="row-travel"><td class="date-col">Mon 22 Jun</td><td class="day-col">Travel</td><td>Drive Buffalo Airport — fly via Dublin</td></tr>
+      <tr class="row-travel"><td class="date-col">Tue 23 Jun</td><td class="day-col">Home!</td><td>Dublin city layover, fly Newquay</td></tr>
+    </tbody>
+  </table>
+  <div class="prebooked">
+    <strong>Pre-booked Inclusions</strong>
+    <ul>
+      <li>Big Bus NYC — hop-on hop-off, 2 days (Mon & Tue)</li>
+      <li>Liberty Island boat trip — Tue 16 Jun</li>
+      <li>Empire State Building — 86th floor observation deck</li>
+      <li>MJ The Musical — Neil Simon Theatre, Sun 14 Jun, 3pm</li>
+      <li>Hotel transfer to JFK — Wed 17 Jun, 9am</li>
+    </ul>
+  </div>
+</div>
+
+<!-- OUTBOUND -->
+<div id="travel-out" class="section">
+  <div class="sec-header brown-bg"><h2>✈️ Outbound Travel</h2><p>Friday 13 June 2026 • Newquay → Dublin → JFK</p></div>
+  <div class="flight"><span class="flight-code">EI3931</span><span class="flight-route">Newquay (NQY) → Dublin (DUB)</span><span class="flight-time">15:05–16:20</span></div>
+  <div class="flight"><span class="flight-code">EI0109</span><span class="flight-route">Dublin (DUB) → New York JFK</span><span class="flight-time">19:45–22:25</span></div>
+  <div class="info-box info-brown"><div class="info-label">Dublin Layover — ~3hrs 25min, Airside Only</div><p>Shops, bars and Guinness all airside. US Pre-clearance done in Dublin — you arrive at JFK as a domestic passenger. Have ESTA, passport and US address ready.</p></div>
+  <div class="day-card">
+    <div class="day-card-header brown-bg"><span>🌃</span> Arriving JFK — Fri 13 Jun ~22:25</div>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-time">22:25</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Land at JFK</div><div class="tl-note">Pre-cleared in Dublin — straight through as domestic arrival</div></div></div>
+      <div class="tl-item"><div class="tl-time">22:45</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Collect bags</div><div class="tl-note">Follow baggage reclaim signs</div></div></div>
+      <div class="tl-item"><div class="tl-time">23:00</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Hotel</div><div class="tl-note">Uber/yellow cab to 151 E Houston St, Lower East Side (~45 min)</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- NYC DAY 1 -->
+<div id="nyc1" class="section">
+  <div class="sec-header navy-bg"><h2>🗽 NYC Day 1</h2><p>Sunday 14 June • LES, Brooklyn & MJ The Musical</p></div>
+  <div class="day-card">
+    <div class="day-card-header navy-bg"><span>🥩</span> Morning — Lower East Side</div>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-time">08:00</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Katz's Delicatessen</div><div class="tl-note">205 E Houston St — 4 min walk. Arrive early, beats the queues.</div></div></div>
+      <div class="tl-item"><div class="tl-time">~09:00</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Sir Alex Ferguson Mural</div><div class="tl-note">The Ground, Mechanic's Alley under Manhattan Bridge — 10 min walk. Wall of Heroes: Ferguson, Maradona, Best, Cruyff & Baresi.</div></div></div>
+      <div class="tl-item"><div class="tl-time">~10:00</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">SoHo</div><div class="tl-note">Walk south via Broome & Spring St — shops, galleries, take your time</div></div></div>
+    </div>
+  </div>
+  <div class="transit transit-subway"><span class="transit-pill">SUBWAY A/C/E → A/C</span><span class="transit-text">Spring St → High St Brooklyn (10 min)</span></div>
+  <div class="day-card">
+    <div class="day-card-header navy-bg"><span>🌉</span> Brooklyn</div>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-time">~11:00</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Brooklyn Bridge Walk</div><div class="tl-note">Walk Manhattan → Brooklyn. Iconic views, great photos. ~30 mins.</div></div></div>
+      <div class="tl-item"><div class="tl-time">~11:45</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">DUMBO</div><div class="tl-note">Washington St arch photo, waterfront, Brooklyn Bridge Park — plenty of time to wander</div></div></div>
+    </div>
+  </div>
+  <div class="transit transit-subway"><span class="transit-pill">SUBWAY A → F</span><span class="transit-text">High St → Stillwell Av, Coney Island (45 min)</span></div>
+  <div class="day-card">
+    <div class="day-card-header navy-bg"><span>🎡</span> Coney Island</div>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-time">~12:30</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Coney Island</div><div class="tl-note">Neil Diamond's neighbourhood. Boardwalk, beach, Nathan's Famous hot dogs.</div></div></div>
+      <div class="tl-item"><div class="tl-time">~13:15</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">⚠️ Leave by 13:15</div><div class="tl-note">Need to be at the theatre by 14:30 — don't cut it fine!</div></div></div>
+    </div>
+  </div>
+  <div class="transit transit-subway"><span class="transit-pill">SUBWAY F</span><span class="transit-text">Stillwell Av → 42nd St Bryant Park (55 min direct to Midtown)</span></div>
+  <div class="day-card">
+    <div class="day-card-header" style="background:#9B2335"><span>🎭</span> Broadway</div>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-time">~14:15</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Arrive Midtown</div><div class="tl-note">15 min walk to Neil Simon Theatre, 250 W 52nd St. Grab a drink on the way.</div></div></div>
+      <div class="tl-item"><div class="tl-time">~14:30</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">At the theatre</div><div class="tl-note">Collect tickets, find seats, settle in — no rushing!</div></div></div>
+      <div class="tl-item"><div class="tl-time">15:00</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">MJ The Musical 🎵</div><div class="tl-note">Neil Simon Theatre, 250 W 52nd St. 2hrs 30min incl. interval.</div></div></div>
+      <div class="tl-item"><div class="tl-time">~17:30</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Show ends</div><div class="tl-note">Evening free — dinner in Midtown or head back to LES</div></div></div>
+    </div>
+  </div>
+  <div class="info-box info-blue"><div class="info-label">Book MJ Tickets Ahead</div><p>ticketmaster.com or todaytix.com — from $73. Tap contactless on the subway, no MetroCard needed. MTA app for live times.</p></div>
+</div>
+
+<!-- NYC DAY 2 -->
+<div id="nyc2" class="section">
+  <div class="sec-header navy-bg"><h2>🗽 NYC Day 2</h2><p>Monday 15 June • High Line, Chelsea + Big Bus Red Route</p></div>
+  <div class="day-card">
+    <div class="day-card-header navy-bg"><span>🌿</span> Morning — High Line & Chelsea</div>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-time">08:00</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">High Line</div><div class="tl-note">Start at Gansevoort St end (14th St). Walk north to 34th St. Quieter in the morning.</div></div></div>
+      <div class="tl-item"><div class="tl-time">~09:30</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Chelsea Market</div><div class="tl-note">Descend from High Line at 15th St. Coffee, browse, snacks.</div></div></div>
+    </div>
+  </div>
+  <div class="transit transit-walk"><span class="transit-pill">WALK</span><span class="transit-text">10 min north to Big Bus Stop #1 — M&M's World, 7th Ave & W 48th St</span></div>
+  <div class="day-card">
+    <div class="day-card-header navy-bg"><span>🚌</span> Big Bus — Red Route (Downtown Loop)</div>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-time">~10:30</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Board Red Route</div><div class="tl-note">Stop #1 M&M's World — hop on, open top deck, ride to Times Square</div></div></div>
+      <div class="tl-item"><div class="tl-time">~10:45</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Times Square</div><div class="tl-note">Stop #2 — hop off for photos, take it all in</div></div></div>
+      <div class="tl-item"><div class="tl-time">~11:30</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Macy's Herald Square</div><div class="tl-note">Stop #3 area — 34th St flagship, 11 floors. Allow 45–60 min.</div></div></div>
+      <div class="tl-item"><div class="tl-time">~12:45</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Empire State Building</div><div class="tl-note">Pre-booked, 86th floor. Allow 1.5 hrs. Macy's first — both on 34th St!</div></div></div>
+      <div class="tl-item"><div class="tl-time">~14:30</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Flatiron District</div><div class="tl-note">Stop #4 — iconic triangular building, Madison Square Park</div></div></div>
+      <div class="tl-item"><div class="tl-time">~15:00</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">SoHo</div><div class="tl-note">Stop #5 — hop off for a browse or late lunch, no need to rush</div></div></div>
+      <div class="tl-item"><div class="tl-time">~16:00</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">One World Trade</div><div class="tl-note">Continue loop — 9/11 Memorial nearby</div></div></div>
+      <div class="tl-item"><div class="tl-time">~16:30</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Back to hotel</div><div class="tl-note">Hop off near hotel or ride loop back north</div></div></div>
+    </div>
+  </div>
+  <div class="info-box info-blue"><div class="info-label">Macy's Tip</div><p>Steps from Stop #3. Visit before Empire State — both are on 34th St so it's the perfect order.</p></div>
+</div>
+
+<!-- NYC DAY 3 -->
+<div id="nyc3" class="section">
+  <div class="sec-header navy-bg"><h2>🗽 NYC Day 3</h2><p>Tuesday 16 June • Liberty Island + Big Bus Blue Route</p></div>
+  <div class="day-card">
+    <div class="day-card-header navy-bg"><span>⛴️</span> Liberty Island</div>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-time">08:00</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Head to Battery Park</div><div class="tl-note">Pre-booked boat trip. Go early — queues build fast.</div></div></div>
+    </div>
+  </div>
+  <div class="transit transit-subway"><span class="transit-pill">SUBWAY 4/5</span><span class="transit-text">Bowery → Bowling Green (10 min) — walk to Battery Park ferry</span></div>
+  <div class="day-card">
+    <div class="day-card-header navy-bg"><span>🗽</span> Boat Trip</div>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-time">08:30</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Liberty Island Boat</div><div class="tl-note">Pre-booked. Statue of Liberty & Ellis Island. Take your time.</div></div></div>
+      <div class="tl-item"><div class="tl-time">~11:30</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Return to Manhattan</div><div class="tl-note">Back at Battery Park — grab lunch nearby</div></div></div>
+    </div>
+  </div>
+  <div class="transit transit-subway"><span class="transit-pill">SUBWAY 4/5</span><span class="transit-text">Bowling Green → Grand Central–42nd St (10 min)</span></div>
+  <div class="day-card">
+    <div class="day-card-header navy-bg"><span>🚌</span> Big Bus — Blue Route (Uptown Loop)</div>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-time">~12:30</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Board Blue Route</div><div class="tl-note">Stop #14 Hope Sculpture, 7th Ave & W 53rd St. Every 60 min.</div></div></div>
+      <div class="tl-item"><div class="tl-time">~12:45</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Rockefeller Center</div><div class="tl-note">Stop #15 — Top of the Rock, plaza, NBC. Allow time here.</div></div></div>
+      <div class="tl-item"><div class="tl-time">~14:00</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Central Park</div><div class="tl-note">Hop off — Bethesda Fountain, Bow Bridge, The Lake. No rush.</div></div></div>
+      <div class="tl-item"><div class="tl-time">~16:00</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Bloomingdale's</div><div class="tl-note">Stop #17 — 59th & Lexington. Flagship, food hall, beauty.</div></div></div>
+      <div class="tl-item"><div class="tl-time">Evening</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Upper East Side dinner</div><div class="tl-note">Great restaurants on Lexington & 2nd Ave — well earned!</div></div></div>
+    </div>
+  </div>
+  <div class="transit transit-subway"><span class="transit-pill">SUBWAY 6</span><span class="transit-text">Lexington Ave/59th St → Bleecker St (near hotel, 15 min)</span></div>
+</div>
+
+<!-- NYC DAY 4 -->
+<div id="nyc4" class="section">
+  <div class="sec-header navy-bg"><h2>🗽 NYC Day 4</h2><p>Wednesday 17 June • 9am Pickup → JFK → Buffalo</p></div>
+  <div class="info-box info-blue"><div class="info-label">Important</div><p>Bags packed and in the lobby by 08:50. Pre-booked transfer departs at 9am sharp.</p></div>
+  <div class="day-card">
+    <div class="day-card-header navy-bg"><span>✈️</span> Travel Day</div>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-time">08:30</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Bags ready, check out</div><div class="tl-note">Be in the lobby with luggage by 08:50</div></div></div>
+      <div class="tl-item"><div class="tl-time">09:00</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Hotel pickup to JFK</div><div class="tl-note">Pre-booked transfer — ~60 min to JFK</div></div></div>
+      <div class="tl-item"><div class="tl-time">~10:15</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Arrive JFK</div><div class="tl-note">Check in, bag drop, security — allow plenty of time</div></div></div>
+      <div class="tl-item"><div class="tl-time">13:09</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">JFK → Buffalo (BUF)</div><div class="tl-note">Domestic flight ~1hr</div></div></div>
+      <div class="tl-item"><div class="tl-time">15:09</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Land Buffalo</div><div class="tl-note">Collect hire car and begin Western NY leg</div></div></div>
+    </div>
+  </div>
+  <div class="transit transit-drive"><span class="transit-pill">DRIVE</span><span class="transit-text">Buffalo BUF → Jamestown: I-90 W then Route 60 S — ~1hr 10min</span></div>
+  <div class="day-card">
+    <div class="day-card-header green-bg"><span>🌲</span> Arrive Jamestown</div>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-time">15:30</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Hire car</div><div class="tl-note">Rental desks in terminal</div></div></div>
+      <div class="tl-item"><div class="tl-time">~16:00</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Drive to Jamestown</div><div class="tl-note">I-90 W → Route 60 S — ~1hr 10min, beautiful countryside</div></div></div>
+      <div class="tl-item"><div class="tl-time">~17:15</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Arrive Jamestown</div><div class="tl-note">Check in, settle, find dinner</div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- NIAGARA -->
+<div id="niagara" class="section">
+  <div class="sec-header green-bg"><h2>🌊 Niagara Falls</h2><p>Thursday 18 June • Canadian Side + Crumbl Cookies</p></div>
+  <div class="info-box info-red"><div class="info-label">⚠️ Passports Required</div><p>Everyone needs their passport for the Canadian border crossing at Rainbow Bridge. Don't leave the hotel without it!</p></div>
+  <div class="transit transit-drive"><span class="transit-pill">DRIVE</span><span class="transit-text">Jamestown → Canadian side: Route 60 N → I-90 E → Rainbow Bridge (~1hr 15min)</span></div>
+  <div class="day-card">
+    <div class="day-card-header green-bg"><span>🌊</span> Niagara Falls, Ontario</div>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-time">08:00</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Depart Jamestown</div><div class="tl-note">Early start — falls get very busy by midday</div></div></div>
+      <div class="tl-item"><div class="tl-time">~09:15</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Rainbow Bridge crossing</div><div class="tl-note">Drive into Canada. Toll payable. Everyone needs passport.</div></div></div>
+      <div class="tl-item"><div class="tl-time">~09:30</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Arrive Canadian side</div><div class="tl-note">Day organised by the bride's family — enjoy!</div></div></div>
+      <div class="tl-item"><div class="tl-time">All day</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Niagara Falls, Ontario</div><div class="tl-note">Best panoramic views of Horseshoe Falls from the Canadian side.</div></div></div>
+      <div class="tl-item"><div class="tl-time">~16:00</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Depart — cross back</div><div class="tl-note">Rainbow Bridge back into USA. Allow time for the border crossing.</div></div></div>
+    </div>
+  </div>
+  <div class="transit transit-drive"><span class="transit-pill">DRIVE</span><span class="transit-text">Niagara → Crumbl Cookies Amherst: I-90 W to Niagara Falls Blvd (~20 min)</span></div>
+  <div class="day-card">
+    <div class="day-card-header green-bg"><span>🍪</span> Crumbl Cookies</div>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-time">~17:00</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Crumbl Cookies Amherst</div><div class="tl-note">1595 Niagara Falls Blvd. Stock up to take home! Open until 10pm. Menu changes weekly — check crumblcookies.com first.</div></div></div>
+    </div>
+  </div>
+  <div class="transit transit-drive"><span class="transit-pill">DRIVE</span><span class="transit-text">Crumbl Amherst → Jamestown: I-90 E → Route 60 S (~1hr 10min)</span></div>
+</div>
+
+<!-- FRI 19 -->
+<div id="wny-fri" class="section">
+  <div class="sec-header" style="background:#5B6B3A"><h2>🌾 Friday 19 June</h2><p>Amish Trail + Wedding Setup & Pre-Wedding Dinner</p></div>
+  <div class="transit transit-drive"><span class="transit-pill">DRIVE</span><span class="transit-text">Jamestown → Amish Trail (Leon): Route 60 S → NY-62 (~30 min)</span></div>
+  <div class="day-card">
+    <div class="day-card-header" style="background:#5B6B3A"><span>🐴</span> NY Amish Trail</div>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-time">08:00</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">NY Amish Trail — Leon</div><div class="tl-note">Self-guided drive through Leon — largest Old Order Amish community in the US. Quilts, baked goods, furniture, jams. Follow hand-painted signs.</div></div></div>
+      <div class="tl-item"><div class="tl-time">~11:00</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Return to Jamestown</div><div class="tl-note">Back in time for a relaxed afternoon</div></div></div>
+      <div class="tl-item"><div class="tl-time">Afternoon</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Wedding setup</div><div class="tl-note">Help with preparations, decorations, venue</div></div></div>
+      <div class="tl-item"><div class="tl-time">Evening</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Pre-wedding dinner</div><div class="tl-note">Family gathering — the night before the big day!</div></div></div>
+    </div>
+  </div>
+  <div class="info-box info-green"><div class="info-label">Amish Trail Note</div><p>Amish shops are CLOSED on Sundays — that's why the trail is today. You can still drive through on Sunday for the scenery and horse-drawn buggies.</p></div>
+</div>
+
+<!-- SAT 20 WEDDING -->
+<div id="wny-sat" class="section">
+  <div class="sec-header" style="background:var(--red)"><h2>💒 Saturday 20 June</h2><p>Lucy-Desi + Comedy Center + THE WEDDING 4pm</p></div>
+  <div class="day-card">
+    <div class="day-card-header" style="background:var(--red)"><span>🎬</span> Morning — Jamestown</div>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-time">08:00</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Lucy-Desi Museum</div><div class="tl-note">2 W 3rd St, Jamestown — Lucille Ball & Desi Arnaz. Check website for hours.</div></div></div>
+      <div class="tl-item"><div class="tl-time">~10:00</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">National Comedy Center</div><div class="tl-note">203 W 2nd St — just down the street. Book online. Allow 2hrs.</div></div></div>
+      <div class="tl-item"><div class="tl-time">~12:30</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Lunch & relax</div><div class="tl-note">Quiet lunch, head back to hotel</div></div></div>
+      <div class="tl-item"><div class="tl-time">~13:30</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Freshen up & get ready</div><div class="tl-note">Get changed and ready for the ceremony — no rushing</div></div></div>
+    </div>
+  </div>
+  <div class="wedding-banner">
+    <span class="w-emoji">💒</span>
+    <h3>The Wedding</h3>
+    <p>4:00pm — Congratulations to the happy couple!</p>
+  </div>
+</div>
+
+<!-- SUN 21 -->
+<div id="wny-sun" class="section">
+  <div class="sec-header green-bg"><h2>🌊 Sunday 21 June</h2><p>Chautauqua Lake — a well-earned quiet day</p></div>
+  <div class="day-card">
+    <div class="day-card-header green-bg"><span>🏞️</span> Chautauqua Lake</div>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-time">All day</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Chautauqua Lake</div><div class="tl-note">Beautiful freshwater lake just outside Jamestown. Boating, swimming, waterfront dining, gentle walk.</div></div></div>
+      <div class="tl-item"><div class="tl-time">Also</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Chautauqua Institution</div><div class="tl-note">Victorian lakeside community nearby — arts, architecture, peaceful stroll</div></div></div>
+    </div>
+  </div>
+  <div class="info-box info-green"><div class="info-label">Early start tomorrow</div><p>Drive to Buffalo Airport on Monday — rest up today. It's a long journey home!</p></div>
+</div>
+
+<!-- TRAVEL HOME -->
+<div id="travel-home" class="section">
+  <div class="sec-header brown-bg"><h2>✈️ Travel Home</h2><p>Monday 22 June → Tuesday 23 June</p></div>
+  <div class="transit transit-drive"><span class="transit-pill">DRIVE</span><span class="transit-text">Jamestown → Buffalo Airport: Route 60 N → I-90 E (~1hr 10min)</span></div>
+  <div class="day-card">
+    <div class="day-card-header brown-bg"><span>🚗</span> Monday 22 June</div>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-time">Morning</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Check out Jamestown</div><div class="tl-note">Pack up, check out, drive north to Buffalo</div></div></div>
+      <div class="tl-item"><div class="tl-time">~11:15</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Buffalo Airport (BUF)</div><div class="tl-note">Return hire car, check in, security</div></div></div>
+      <div class="tl-item"><div class="tl-time">15:49</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">BUF → JFK</div><div class="tl-note">~1hr 40min domestic flight</div></div></div>
+      <div class="tl-item"><div class="tl-time">17:30</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Land JFK</div><div class="tl-note">Transfer to international terminal</div></div></div>
+      <div class="tl-item"><div class="tl-time">21:05</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">JFK → Dublin</div><div class="tl-note">Overnight flight home</div></div></div>
+    </div>
+  </div>
+  <div class="day-card">
+    <div class="day-card-header brown-bg"><span>🍺</span> Dublin Layover — Tue 23 Jun (6hrs 50min!)</div>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-time">08:50</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Land Dublin</div><div class="tl-note">Bags, customs — allow ~45 min</div></div></div>
+      <div class="tl-item"><div class="tl-time">~09:45</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">City centre</div><div class="tl-note">Luas Red Line from airport ~35min into town</div></div></div>
+      <div class="tl-item"><div class="tl-time">~10:30</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Trinity College</div><div class="tl-note">Stunning campus in the city heart</div></div></div>
+      <div class="tl-item"><div class="tl-time">~11:00</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Grafton Street</div><div class="tl-note">Shops, street performers, coffee</div></div></div>
+      <div class="tl-item"><div class="tl-time">~12:00</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Temple Bar 🍺</div><div class="tl-note">Cobblestones, pubs — THE pint of Guinness</div></div></div>
+      <div class="tl-item"><div class="tl-time">~13:30</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">Ha'penny Bridge</div><div class="tl-note">Iconic cast iron bridge over the Liffey</div></div></div>
+      <div class="tl-item"><div class="tl-time">~13:45</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">⚠️ Head to airport</div><div class="tl-note">Luas back — allow 45min + security. Don't be late!</div></div></div>
+      <div class="tl-item"><div class="tl-time">15:40</div><div class="tl-dot-col"></div><div class="tl-content"><div class="tl-title">DUB → Newquay 🏠</div><div class="tl-note">Final leg — HOME!</div></div></div>
+    </div>
+  </div>
+  <div class="info-box info-brown"><div class="info-label">⚠️ Dublin Timing Warning</div><p>Leave Temple Bar by 13:45 at the latest to be safe for the 15:40 departure.</p></div>
+</div>
+
+<!-- TIPS -->
+<div id="tips" class="section">
+  <p class="section-title">Practical Tips</p>
+  <div class="section-title-rule"></div>
+  <div class="tip-card"><div class="tip-label">Currency</div><div class="tip-text">US Dollar ($). Cards accepted everywhere. Some cash handy for tips and small vendors.</div></div>
+  <div class="tip-card"><div class="tip-label">Tipping</div><div class="tip-text">18–20% restaurants, $1–2 per drink, $5/day hotel housekeeping, $5+ taxi.</div></div>
+  <div class="tip-card"><div class="tip-label">NYC Subway</div><div class="tip-text">Tap contactless card or phone — no MetroCard needed. Download the MTA app for live times.</div></div>
+  <div class="tip-card"><div class="tip-label">Big Bus App</div><div class="tip-text">Download the Big Bus Tours app — track buses in real time at each stop.</div></div>
+  <div class="tip-card"><div class="tip-label">Driving NY</div><div class="tip-text">Drive on the right. Speed in MPH. Tolls on NY Thruway — card or change. GPS essential.</div></div>
+  <div class="tip-card"><div class="tip-label">Weather</div><div class="tip-text">NYC: 20–28°C, humid. Western NY: slightly cooler. Light layer for evenings.</div></div>
+  <div class="tip-card"><div class="tip-label">Niagara</div><div class="tip-text">Canadian side — best panoramic views of Horseshoe Falls. Passport essential for border crossing.</div></div>
+  <div class="tip-card"><div class="tip-label">Amish Trail</div><div class="tip-text">Shops closed Sundays. Drive through Leon following hand-painted signs to find the individual shops.</div></div>
+  <div class="tip-card"><div class="tip-label">Mobile</div><div class="tip-text">Set up roaming before departure. Works across all networks in the areas you're visiting.</div></div>
+  <div class="tip-card"><div class="tip-label">Emergency</div><div class="tip-text">US: 911 &nbsp;•&nbsp; UK abroad: +44 207 008 1500</div></div>
+  <div class="tip-card"><div class="tip-label">Crumbl</div><div class="tip-text">crumblcookies.com — menu changes every Monday. Check before the Niagara day.</div></div>
+  <div class="tip-card"><div class="tip-label">Katz's Deli</div><div class="tip-text">205 E Houston St. Order at the counter, tip your server. Arrive early to beat queues.</div></div>
+</div>
+
+<!-- VENUES -->
+<div id="venues" class="section">
+  <p class="section-title">Key Venues</p>
+  <div class="section-title-rule"></div>
+  <div class="venue-card"><div class="venue-card-inner"><div class="venue-name">Katz's Delicatessen</div><div class="venue-addr">205 E Houston St, NYC</div><div class="venue-hours">Daily from 08:00</div></div></div>
+  <div class="venue-card"><div class="venue-card-inner"><div class="venue-name">Empire State Building</div><div class="venue-addr">350 5th Ave, NYC</div><div class="venue-hours">Daily 08:00–02:00</div></div></div>
+  <div class="venue-card"><div class="venue-card-inner"><div class="venue-name">MJ The Musical</div><div class="venue-addr">Neil Simon Theatre, 250 W 52nd St, NYC</div><div class="venue-hours">Sunday matinee — 3:00pm</div></div></div>
+  <div class="venue-card"><div class="venue-card-inner"><div class="venue-name">Chelsea Market</div><div class="venue-addr">75 9th Ave, NYC</div><div class="venue-hours">Mon–Sat 07:00–21:00, Sun 08:00–20:00</div></div></div>
+  <div class="venue-card"><div class="venue-card-inner"><div class="venue-name">Niagara Falls, Ontario</div><div class="venue-addr">Rainbow Bridge — Canadian side</div><div class="venue-hours">Passport required to cross</div></div></div>
+  <div class="venue-card"><div class="venue-card-inner"><div class="venue-name">NY Amish Trail</div><div class="venue-addr">Leon, NY — via Route 60 S / NY-62</div><div class="venue-hours">Closed Sundays</div></div></div>
+  <div class="venue-card"><div class="venue-card-inner"><div class="venue-name">National Comedy Center</div><div class="venue-addr">203 W 2nd St, Jamestown</div><div class="venue-hours">Wed–Sun 10:00–17:00</div></div></div>
+  <div class="venue-card"><div class="venue-card-inner"><div class="venue-name">Lucy-Desi Museum</div><div class="venue-addr">2 W 3rd St, Jamestown</div><div class="venue-hours">Check website for hours</div></div></div>
+  <div class="venue-card"><div class="venue-card-inner"><div class="venue-name">Chautauqua Lake</div><div class="venue-addr">Jamestown / Mayville NY</div><div class="venue-hours">Open access</div></div></div>
+  <div class="venue-card"><div class="venue-card-inner"><div class="venue-name">Crumbl Cookies — Amherst</div><div class="venue-addr">1595 Niagara Falls Blvd, Amherst NY</div><div class="venue-hours">Mon–Sat 10–10, Sun 12–9</div></div></div>
+  <div class="venue-card"><div class="venue-card-inner"><div class="venue-name">Trinity College Dublin</div><div class="venue-addr">College Green, Dublin 2</div><div class="venue-hours">Daily 09:30–17:00</div></div></div>
+</div>
+
+<!-- COFFEE -->
+<div id="coffee" class="section">
+  <p class="section-title">Coffee Near The Hotel ☕</p>
+  <div class="section-title-rule"></div>
+  <p style="font-size:13px;color:var(--mid);margin-bottom:16px;">All within a 2–7 minute walk of 151 E Houston St</p>
+  <div class="coffee-card"><div class="coffee-rank">🥇</div><div><div class="coffee-name">Dialogue Coffee & Flowers</div><div class="coffee-addr">188 Allen St — 2 min walk</div><div class="coffee-note">Opens 7am daily. Rated 4.5 — unique lattes, great seating. Best bet on the 9am pickup day.</div></div></div>
+  <div class="coffee-card"><div class="coffee-rank">⭐</div><div><div class="coffee-name">Embriago Coffee</div><div class="coffee-addr">5 Rivington St — 7 min walk</div><div class="coffee-note">Opens 7am weekdays, 8am weekends. Rated 4.9 — multiple visitors came back every day of their NYC trip.</div></div></div>
+  <div class="coffee-card"><div class="coffee-rank">💯</div><div><div class="coffee-name">Moon Coffee Lab</div><div class="coffee-addr">45 E 1st St — 5 min walk</div><div class="coffee-note">Opens 8am weekdays, 9am weekends. Rated 5.0 — passionate owner, exceptional quality.</div></div></div>
+  <div class="coffee-card"><div class="coffee-rank">☕</div><div><div class="coffee-name">La Colombe Coffee Roasters</div><div class="coffee-addr">95 E Houston St — 5 min walk</div><div class="coffee-note">Opens 7am daily. Well-known chain — familiar and reliable if you want a safe bet.</div></div></div>
+</div>
+
+<script>
+function show(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const labels={'overview':'Overview','travel-out':'Outbound','nyc1':'NYC Day 1','nyc2':'NYC Day 2','nyc3':'NYC Day 3','nyc4':'NYC Day 4','niagara':'Niagara','wny-fri':'Fri 19','wny-sat':'Sat 20 💒','wny-sun':'Sun 21','travel-home':'Home','tips':'Tips','venues':'Venues','coffee':'Coffee ☕'};
+  document.querySelectorAll('.nav-tab').forEach(t=>{if(t.textContent.trim()===labels[id])t.classList.add('active');});
+  window.scrollTo({top:0,behavior:'smooth'});
+  const active=document.querySelector('.nav-tab.active');
+  if(active)active.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+}
+</script>
+</body>
+</html>
